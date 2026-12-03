@@ -65,6 +65,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """
 
 STY = {'flat': 'Style: S,Noto Sans CJK KR Bold,54,&H00FFFFFF,&H00FFFFFF,&H30442A1F,&H30442A1F,0,0,0,0,100,100,0,0,3,14,0,2,160,160,40,1'}
+STY['bank'] = 'Style: S,Noto Sans CJK KR Bold,54,&H00FFFFFF,&H00FFFFFF,&H30281F19,&H30281F19,0,0,0,0,100,100,0,0,3,14,0,2,160,160,40,1'
 HEAD = HEAD.replace('__STYLE__', STY.get(THEME, 'Style: S,Noto Sans CJK KR Bold,58,&H00FFFFFF,&H00FFFFFF,&H00101010,&H96000000,0,0,0,0,100,100,0,0,1,4,2,2,160,160,46,1'))
 # ---- plan ----
 pre = scr.S[0]['id'][:3]

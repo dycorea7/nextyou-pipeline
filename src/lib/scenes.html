@@ -9,6 +9,7 @@ const TH = {
  flat: {bg:'#F4EDE1',ink:'#1F2A44',text:'#1F2A44',fig:'#1F2A44',feat:'#1F2A44',chip:'#1F2A44',uni:'#1F2A44',big:'#1F2A44',coral:'#E8604C',mus:'#F2B33D',teal:'#2A9D8F',sky:'#CFE3E8',road:'#3B4256',soft:'#E6DCCB',white:'#FFFFFF',grey:'#8A8F9C',skin:'#F2C9A0'},
  keynote: {bg:'#000',ink:'#F5F5F7',text:'#F5F5F7',fig:'#D1D1D6',feat:'#1C1C1E',chip:'#2C2C2E',uni:'#0A84FF',big:'#F5F5F7',coral:'#FF453A',mus:'#FFD60A',teal:'#30D158',sky:'#64D2FF',road:'#141416',soft:'#1F1F23',white:'#FFFFFF',grey:'#8E8E93',skin:'#E8C4A0'},
  channel: {bg:'#0B0F1A',ink:'#FFFFFF',text:'#FFFFFF',fig:'#E3E8F2',feat:'#0B0F1A',chip:'#24304A',uni:'#3D6FD8',big:'#FFC23D',coral:'#FF5A5A',mus:'#FFC23D',teal:'#4FC3F7',sky:'#A9BDD8',road:'#141B2C',soft:'#1A2338',white:'#FFFFFF',grey:'#7C869C',skin:'#E8C4A0'}};
+TH.bank = {bg:'#F2F4F6',ink:'#191F28',text:'#191F28',fig:'#4E5968',feat:'#191F28',chip:'#191F28',uni:'#3182F6',big:'#3182F6',coral:'#F04452',mus:'#3182F6',teal:'#00B386',sky:'#D6E6FF',road:'#333D4B',soft:'#E5E8EB',white:'#FFFFFF',grey:'#8B95A1',skin:'#F2C9A0'};
 TH.ai = Object.assign({}, TH.channel, {chip:'rgba(15,20,35,0.72)'});
 const C = TH[THEME] || TH.channel;
 const M = {};
@@ -26,9 +27,10 @@ const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(
 function BG() {
   if (THEME === 'channel' || THEME === 'ai') return `<defs><radialGradient id="cb" cx="50%" cy="50%" r="75%"><stop offset="0" stop-color="#141B2E"/><stop offset="1" stop-color="#05070D"/></radialGradient></defs><rect width="1920" height="1080" fill="url(#cb)"/>`;
   if (THEME === 'keynote') return `<defs><radialGradient id="kb" cx="50%" cy="45%" r="70%"><stop offset="0" stop-color="#1d1d22"/><stop offset="1" stop-color="#000"/></radialGradient></defs><rect width="1920" height="1080" fill="url(#kb)"/>`;
+  if (THEME === 'bank') return `<rect width="1920" height="1080" fill="${C.bg}"/>`;
   return `<rect width="1920" height="1080" fill="${C.bg}"/><circle cx="1700" cy="160" r="260" fill="${C.soft}" opacity=".5"/><circle cx="160" cy="980" r="200" fill="${C.soft}" opacity=".5"/>`;
 }
-function TAG() { return (THEME === 'flat' ? `<rect x="28" y="22" width="176" height="104" rx="18" fill="#1F2A44"/>` : '') + `<g opacity=".95"><image href="logo.png" x="40" y="32" height="84" width="149" preserveAspectRatio="xMinYMid meet"/></g>`; }
+function TAG() { return ((THEME === 'flat' || THEME === 'bank') ? `<rect x="28" y="22" width="176" height="104" rx="18" fill="#1F2A44"/>` : '') + `<g opacity=".95"><image href="logo.png" x="40" y="32" height="84" width="149" preserveAspectRatio="xMinYMid meet"/></g>`; }
 function T(x, y, txt, size = 40, col, w = 700, anchor = 'middle', o = 1) {
   col = col || C.text;
   return `<text x="${x}" y="${y}" text-anchor="${anchor}" font-size="${size}" font-weight="${w}" fill="${col}" opacity="${o}">${esc(txt)}</text>`;

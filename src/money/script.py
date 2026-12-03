@@ -1,0 +1,43 @@
+# -*- coding: utf-8 -*-
+# 목돈이 없어도, 이 순서부터 시작하면 달라진다 (bank theme)
+CLIPS = {}
+H = [
+ dict(say="통장에 천만 원도 없는데, 재테크는 남 얘기 같나요?", rep={"천만 원": "1,000만 원"},
+      img="a small tidy studio apartment table at night with a glass jar of coins, a smartphone showing a banking app, a notebook with a hand written budget and a cup of tea, warm lamp light, modest hopeful mood"),
+ dict(say="사실 돈이 적을수록, 순서가 더 중요해요.",
+      img="a row of wooden stepping stones crossing a calm stream in a green park in morning light, each stone slightly higher than the last, symbolic peaceful scene, no people"),
+ dict(say="같은 백만 원이라도, 어디에 먼저 넣느냐에 따라 결과가 크게 달라지거든요.", rep={"백만 원": "100만 원"},
+      img="a split scene of two small potted plants on a sunny windowsill, one thriving and tall with green leaves, the other wilted, soft morning light, symbolic still life"),
+ dict(say="가진 돈이 적은 사람을 기준으로, 지금 바로 할 수 있는 순서 다섯 단계를 정리했어요.", rep={"다섯 단계": "5단계"},
+      img="an adult in their twenties sitting on the floor of a small apartment with a laptop and a notebook, writing a plan, a window with city lights at dusk, focused determined mood, seen from the side"),
+ dict(say="이 영상은 투자 권유가 아니라, 판단을 돕는 정보예요.",
+      img="a calm city street at dawn with a small bank branch and a coffee shop opening, soft golden light, quiet everyday mood, no readable signs"),
+]
+S = [
+ dict(id="v3s06", say="첫 단계는 투자가 아니라, 내 돈이 어디로 새는지 보는 거예요. 한 달 지출을 고정비와 변동비로 나눠 보세요.", a="leak", ch=("1단계", "새는 돈 막기")),
+ dict(id="v3s07", say="특히 구독 서비스, 통신비, 보험료 같은 고정비는, 한 번 줄이면 매달 자동으로 돈이 모여요.", a="fixed"),
+ dict(id="v3s08", say="두 번째는 고금리 빚 정리예요. 카드사 여덟 곳의 카드론 평균 금리는, 지난 구월 기준 십삼 점 오오 퍼센트였어요.", a="cardloan", ch=("2단계", "고금리 빚부터"),
+      rep={"여덟 곳": "8곳", "구월": "9월", "십삼 점 오오 퍼센트": "13.55%"}),
+ dict(id="v3s09", say="어떤 투자도 해마다 십삼 퍼센트 넘는 수익을 꾸준히 내기는 어려워요. 고금리 빚을 갚는 건, 확실한 수익을 내는 것과 같아요.", a="payoff",
+      rep={"십삼 퍼센트": "13%"}),
+ dict(id="v3s10", say="리볼빙도 조심하세요. 당장은 편하지만, 남은 금액에 높은 이자가 계속 붙어요.", a="revolving"),
+ dict(id="v3s11", say="세 번째는 비상금이에요. 보통 생활비 석 달에서 여섯 달 치를 권해요. 처음엔 한 달 치부터 시작해도 괜찮아요.", a="emergency", ch=("3단계", "비상금 만들기"),
+      rep={"석 달에서 여섯 달": "3~6개월", "한 달": "1개월"}),
+ dict(id="v3s12", say="비상금은 투자 계좌가 아니라, 바로 꺼낼 수 있는 통장에 따로 두세요. 그래야 급한 일이 생겨도 투자금을 깨지 않아요.", a="parking"),
+ dict(id="v3s13", say="네 번째는, 정부가 얹어 주는 돈과 세금 혜택부터 챙기는 거예요. 만 십구 세에서 삼십사 세라면, 청년미래적금을 확인해 보세요.", a="youth", ch=("4단계", "세금 혜택부터"),
+      rep={"만 십구 세에서 삼십사 세": "만 19~34세"}),
+ dict(id="v3s14", say="월 최대 오십만 원씩 삼 년을 넣으면, 정부가 납입액의 육 퍼센트, 우대형은 십이 퍼센트를 더 얹어 주고, 이자는 비과세예요. 모집 기간이 따로 있으니 공지를 꼭 확인하세요.", a="youth2",
+      rep={"오십만 원": "50만 원", "삼 년": "3년", "육 퍼센트": "6%", "십이 퍼센트": "12%"}),
+ dict(id="v3s15", say="직장인이라면 연금저축과 IRP도 있어요. 둘을 합쳐 한 해 구백만 원까지, 총급여 오천오백만 원 이하라면 십육 점 오 퍼센트를 세금에서 빼 줘요. 최대 백사십팔만 오천 원이에요.", a="pension",
+      rep={"구백만 원": "900만 원", "오천오백만 원": "5,500만 원", "십육 점 오 퍼센트": "16.5%", "백사십팔만 오천 원": "148만 5천 원"}),
+ dict(id="v3s16", say="다만 연금 계좌는 노후를 위한 돈이라, 중간에 빼면 받은 혜택을 다시 내야 할 수 있어요. 비상금과 꼭 나눠 두세요.", a="pension_warn"),
+ dict(id="v3s17", say="ISA 계좌도 있어요. 한 해 이천만 원까지 넣을 수 있고, 수익 이백만 원까지는 세금이 없어요. 제도 개편이 추진되고 있으니, 가입 전에 최신 기준을 확인하세요.", a="isa",
+      rep={"이천만 원": "2,000만 원", "이백만 원": "200만 원"}),
+ dict(id="v3s18", say="다섯 번째가 투자예요. 목돈이 없을수록, 한 번에 크게 넣기보다 매달 같은 날 같은 금액을 넣는 적립식이 맞아요.", a="dca", ch=("5단계", "작게, 꾸준히,\n넓게")),
+ dict(id="v3s19", say="종목 하나를 고르기보다, 시장 전체를 담는 지수형 상품처럼 넓게 나누고, 수수료가 낮은지 꼭 보세요. 작은 수수료도 이십 년이면 쌓여요.", a="fees",
+      rep={"이십 년": "20년"}),
+ dict(id="v3s20", say="그리고 가장 큰 무기는 시간이에요. 월 삼십만 원을 연 오 퍼센트로 이십 년 모으면, 넣은 돈 칠천이백만 원이 약 일억 이천삼백만 원이 돼요. 예시 계산일 뿐, 수익을 보장하진 않아요.", a="compound",
+      rep={"삼십만 원": "30만 원", "오 퍼센트": "5%", "이십 년": "20년", "칠천이백만 원": "7,200만 원", "일억 이천삼백만 원": "1억 2,300만 원"}),
+ dict(id="v3s21", say="정리할게요. 새는 돈 막기, 고금리 빚 갚기, 비상금, 세금 혜택, 그리고 작게 꾸준히 투자하기. 이 순서만 지켜도, 같은 돈이 다르게 자라요.", a="summary"),
+ dict(id="v3s22", say="이 영상은 투자 권유가 아니에요. AI 주식 시장이 궁금하다면, AI 버블의 한 주 편도 함께 보세요.", a="end"),
+]
