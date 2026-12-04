@@ -1,0 +1,7 @@
+새벽 세 시의 친구 — third-party assets
+- Fonts: Noto Serif CJK KR Black, Noto Sans CJK KR Black, Noto Sans Mono CJK KR Bold — SIL Open Font License 1.1 (Google / Adobe), subset into fonts/.
+- Narration: ElevenLabs text-to-speech (model eleven_v3), NextYou Global channel voice.
+- Music and sound effects: synthesised in code (numpy/scipy), instrument recipes adapted from the Lemo-Opuscar library's Halftone Dossier demo (see the library's LICENSE).
+- Visual engine: halftone, stamp, caption and paper helpers from the Lemo-Opuscar Halftone Dossier demo (github.com/lemomo-ai/lemo-opuscar).
+- Channel logo: NextYou Global (owner's own mark).
+- No generated images, stock footage or photos.
