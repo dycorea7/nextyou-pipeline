@@ -63,7 +63,7 @@ function ground(t) {   // dark desk with a slow honey glow drifting under everyt
 function push(t, a, b, z1 = 1.03, cx = W / 2, cy = H / 2) { const z = lerp(1, z1, eio(seg(t, a, b))); ctx.translate(cx, cy); ctx.scale(z, z); ctx.translate(-cx, -cy); }
 function title(t, t0, ko, en, x = 150, y = 285) {   // chart title, top left
   slam(t, t0, () => text(ko, 0, 0, K9(64), C.ink), x, y);
-  A(ap(t, t0 + 0.1, 0.18), () => text(en, x, y + 50 + 10 * (1 - ap(t, t0 + 0.1, 0.18)), P5(28), C.grey));
+  A(ap(t, t0 + 0.1, 0.18), () => text(en, x, y + 50 + 10 * (1 - ap(t, t0 + 0.1, 0.18)), P5(28), '#BDBAB0'));
 }
 function src(t, t0, label) {   // source tag, slides in under the channel logo
   const k = ap(t, t0, 0.25); if (k <= 0) return;
@@ -139,7 +139,22 @@ function frameWin(r, label, credit, k) {
   const lw = tw(label, K7(24)) + 28; ctx.fillStyle = C.honey; ctx.fillRect(x - 6, y + h + 6, lw, 38); text(label, x + 8, y + h + 33, K7(24), C.bg);
   text(credit, x + w + 4, y + h + 32, K5(20), C.grey, 'right');
 }
-function footWin(t, t0, r, label, credit) { const k = ap(t, t0, 0.25); if (k <= 0) return; A(k, () => { ctx.fillStyle = '#000'; ctx.fillRect(...r); frameWin(r, label, credit); }); }
+let FT = {}; const FR = {};   // footage.json, and the one decoded frame per clip that render(t) needs
+const ftNo = (n, t) => Math.max(1, Math.min(FT[n].n, Math.floor((t - FT[n].t0) * FPS + 1e-4) + 1));
+async function prep(t) {   // load the footage frames visible at t before render(t)
+  await Promise.all(Object.keys(FT).filter(n => t >= FT[n].t0 - 0.01 && t < FT[n].t1 + 0.04).map(async n => { const no = ftNo(n, t); if (FR[n]?.no === no) return; const im = new Image(); im.src = `ft/${n}/${String(no).padStart(5, '0')}.jpg`; await im.decode(); im.no = no; FR[n] = im; }));
+}
+window.prep = prep;
+function clip(n, x, y, w, h) { const im = FR[n]; ctx.fillStyle = '#000'; ctx.fillRect(x, y, w, h); if (im) { ctx.imageSmoothingQuality = 'high'; ctx.drawImage(im, x, y, w, h); } }
+function footWin(t, t0, n, r, label, credit) { const k = ap(t, t0, 0.25); if (k <= 0) return; A(k, () => { clip(n, ...r); frameWin(r, label, credit); }); }
+// full-screen footage: opens bright, then dims to d so the graphics on top read; left = extra shade on the text side
+function bgFoot(t, a, n, d, credit, left = 0) {
+  clip(n, 0, 0, W, H); const k = lerp(Math.min(d, 0.3), d, eio(seg(t, a + 0.15, a + 0.75)));
+  ctx.fillStyle = `rgba(14,14,12,${k})`; ctx.fillRect(0, 0, W, H);
+  if (left) { const g = ctx.createLinearGradient(0, 0, 1250, 0); g.addColorStop(0, `rgba(14,14,12,${left})`); g.addColorStop(1, 'rgba(14,14,12,0)'); ctx.fillStyle = g; ctx.fillRect(0, 0, 1250, H); }
+  const g = ctx.createLinearGradient(0, 0, 0, 200); g.addColorStop(0, 'rgba(14,14,12,.6)'); g.addColorStop(1, 'rgba(14,14,12,0)'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, 200);
+  text('자료 화면 · ' + credit, W - 40, 62, K5(22), 'rgba(247,245,239,.78)', 'right');
+}
 // photo with a slow push; f = focus point in the picture (0-1), z = zoom range
 function photoWin(t, a, b, n, r, label, credit, f = [0.5, 0.5], z = [1.02, 1.12]) {
   const k = ap(t, a + 0.05, 0.25); if (k <= 0) return; const im = IMG[n], [x, y, w, h] = r;

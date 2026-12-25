@@ -11,5 +11,5 @@ if __name__=='__main__':
         b=p.chromium.launch();g=b.new_page(viewport=dict(width=1920,height=1080));g.on('console',lambda m:print('JS',m.text));g.on('pageerror',lambda e:print('ERR',e))
         g.goto(f'http://127.0.0.1:{serve()}/index.html');g.wait_for_function('window.READY===true',timeout=60000)
         for t in ts:
-            d=g.evaluate("t=>{render(t);return document.getElementById('out').toDataURL('image/jpeg',.92)}",t);open(f'{out}/{t:07.2f}.jpg','wb').write(base64.b64decode(d.split(',')[1]))
+            d=g.evaluate("async t=>{await prep(t);render(t);return document.getElementById('out').toDataURL('image/jpeg',.92)}",t);open(f'{out}/{t:07.2f}.jpg','wb').write(base64.b64decode(d.split(',')[1]))
         b.close()

@@ -43,12 +43,12 @@ function s01(t, a, b) {
 }
 // 02 — the number changes with the ruler
 function s02(t, a, b) {
-  ground(t); const tc = kw('tx02', '달라져요');
+  bgFoot(t, a, 'count', .5, 'Pixabay / Rktony99'); const tc = kw('tx02', '달라져요');
   slam(t, a + 0.1, () => block('세는 방법', 0, 0, 120, seg(t, a + 0.1, a + 0.4)), W / 2 - tw('세는 방법', K9(120)) / 2, 380);
   const k = eio(seg(t, tc - 0.2, tc + 0.35)); if (k > 0 && k < 1) ev('tick', tc);
-  ctx.save(); ctx.beginPath(); ctx.rect(660, 450, 600, 330); ctx.clip();
+  ctx.save(); ctx.beginPath(); ctx.rect(660, 450, 600, 330); ctx.clip(); ctx.fillStyle = 'rgba(14,14,12,.88)'; ctx.fillRect(660, 450, 600, 330);
   text('0', W / 2, 740 - 340 * k, P7(330), C.honey, 'center'); text('?', W / 2, 1080 - 340 * k, P7(330), C.red, 'center'); ctx.restore();
-  ctx.strokeStyle = C.dark; ctx.lineWidth = 4; rr(660, 450, 600, 330, 20); ctx.stroke();
+  ctx.strokeStyle = C.honey; ctx.lineWidth = 4; rr(660, 450, 600, 330, 20); ctx.stroke();
 }
 // 03 — Tesla's own report: 5 million km with no safety monitor
 function s03(t, a, b) {
@@ -91,13 +91,13 @@ function s06(t, a, b) {
 }
 // 07 — recount with one ruler
 function s07(t, a, b) {
-  ground(t); title(t, a + 0.05, '같은 자로 다시 세기', "Recounting Tesla's crashes by Waymo's rule");
+  bgFoot(t, a, 'desk', .62, 'Pixabay / DespiertaYa'); title(t, a + 0.05, '같은 자로 다시 세기', "Recounting Tesla's crashes by Waymo's rule");
   const tk = kw('tx07', '웨이모 방식'), n = 32, t1 = kw('tx07', '다시 세어');
   // 32 reported driverless crashes as tiles; a blue scan line passes over; two turn red
   for (let i = 0; i < n; i++) { const c = i % 8, r = Math.floor(i / 8), x = 150 + c * 205, y = 412 + r * 114, k = ap(t, a + 0.15 + i * 0.012, 0.2); if (k <= 0) continue;
     const hit = (i === 13 || i === 22) && t > lerp(tk, t1 + 0.6, c / 8); A(k, () => { ctx.fillStyle = hit ? C.red : '#2A2924'; rr(x, y, 188, 98, 12); ctx.fill(); car(x + 94, y + 84, 0.5, hit ? C.ink : '#8A877C'); }); }
   const ks = seg(t, tk, t1 + 0.7); if (ks > 0 && ks < 1) { ev('whoosh', tk); const x = lerp(130, 1800, ks); ctx.fillStyle = 'rgba(111,183,232,.18)'; ctx.fillRect(x - 90, 380, 90, 490); ctx.fillStyle = WM; ctx.fillRect(x, 380, 6, 490); }
-  A(ap(t, a + 0.5), () => text('테슬라가 미국 정부에 신고한 무인 사고 32건 (10월 18일까지)', 150, 388, K7(30), C.grey)); src(t, a, EL);
+  A(ap(t, a + 0.5), () => text('테슬라가 미국 정부에 신고한 무인 사고 32건 (10월 18일까지)', 150, 388, K7(30), '#CFCCC2')); src(t, a, EL);
 }
 // 08 — zero becomes two
 function s08(t, a, b) {
@@ -109,7 +109,8 @@ function s08(t, a, b) {
 }
 // 09 — first case: Dallas pothole
 function s09(t, a, b) {
-  ledger(t, ev('whoosh', a)); photoWin(t, a, b, 'pothole', WIN.R, '자료 사진 · 도로의 포트홀 (사고 현장 아님)', 'Missvain · CC BY 4.0', [0.35, 0.72], [1.15, 1.35]);
+  ledger(t, ev('whoosh', a)); const tp = FT.pothole ? FT.pothole.t0 : b;
+  if (t < tp) footWin(t, a + 0.05, 'street', WIN.R, '자료 화면 · 샌프란시스코 도로 (사고 현장 아님)', 'Pixabay / mdreisch'); else footWin(t, tp - 1, 'pothole', WIN.R, '자료 화면 · 파인 도로 (사고 현장 아님)', 'Pixabay / WizArto');
   chip('사고 1', 150, 290, ap(t, a + 0.1), C.red, C.ink, 40); A(ap(t, kw('tx09', '구월')), () => text('2026.09.26 · 댈러스', 330, 292, K7(38), C.ink));
   const tv = kw('tx09', '시속'); if (t > tv) { const w = countUp(t, tv, 0.6, 47, 150, 500, 170, C.honey, v => String(Math.round(v))); text('km/h', 150 + w + 20, 498, P7(64), C.ink); }
   A(ap(t, kw('tx09', '승객')), () => { text('승객 1명', 150, 620, K9(56), C.ink); }); A(ap(t, kw('tx09', '치료를')), () => text('치료를 받으려 했다고 말함', 150, 695, K9(50), C.red));
@@ -117,7 +118,7 @@ function s09(t, a, b) {
 }
 // 10 — Tesla's page vs Tesla's federal filing
 function s10(t, a, b) {
-  ledger(t, a, false); title(t, a + 0.05, '같은 사고, 다른 기록', 'One crash, two records');
+  bgFoot(t, a, 'nurse', .66, 'Pixabay / Amorn_mimi'); title(t, a + 0.05, '같은 사고, 다른 기록', 'One crash, two records');
   const t1 = kw('tx10', '부상이 없었다'), t2 = kw('tx10', '정작'), t3 = kw('tx10', '병원에 간');
   A(ap(t, a + 0.25), () => { panel(150, 380, 780, 420, C.honey); text('테슬라 안전 페이지', 200, 460, K7(36), C.grey); });
   A(ap(t, t1), () => { text('부상 없음', 200, 590, K9(92), C.ink); text('“found no injury associated', 200, 680, P5(30), C.grey); text('with the event”', 200, 722, P5(30), C.grey); });
@@ -137,15 +138,15 @@ function s11(t, a, b) {
 }
 // 12 — disclosed, not counted
 function s12(t, a, b) {
-  ground(t); const t1 = kw('tx12', '숨긴'), t2 = kw('tx12', '두 건'), t3 = kw('tx12', '세지');
+  bgFoot(t, a, 'docs', .5, 'Pixabay / blackmarketmusic'); const t1 = kw('tx12', '숨긴'), t2 = kw('tx12', '두 건'), t3 = kw('tx12', '세지');
   const row = (y, t0, s, v, ok) => { if (t < t0) return; ev('pop', t0); A(ap(t, t0), () => { panel(360, y - 90, 1200, 140); text(s, 420, y + 2, K9(60), C.ink); text(v, 1500, y + 2, K9(60), ok ? C.honey : C.red, 'right'); }); };
-  A(ap(t, a + 0.05), () => text('테슬라 보고서에서 두 사고는?', W / 2, 300, K9(56), C.grey, 'center'));
+  A(ap(t, a + 0.05), () => text('테슬라 보고서에서 두 사고는?', W / 2, 300, K9(56), C.ink, 'center'));
   row(470, t1, '숨겼다', '아니요', false); row(630, t2, '설명란에 적었다', '네', true); row(790, t3, '숫자에 넣었다', '아니요', false); src(t, a, EL);
 }
 // 13 — turn
 function s13(t, a, b) {
-  ctx.fillStyle = '#060605'; ctx.fillRect(0, 0, W, H); const t1 = kw('tx13', '누가'); ev('boom', a + 0.15);
-  car(560, 800, 1.6, C.honey); car(1360, 800, 1.6, WM, { sensor: 1 }); road(800); slam(t, t1, () => block('누가 더 안전할까?', 0, 0, 120, seg(t, t1, t1 + 0.3)), W / 2 - tw('누가 더 안전할까?', K9(120)) / 2, 420); flashAt(t, a + 0.15, 0.1);
+  clip('dusk', 0, 0, W, H); ctx.fillStyle = 'rgba(6,6,5,.38)'; ctx.fillRect(0, 0, W, H); text('자료 화면 · 샌프란시스코 101번 고속도로 · editor · CC BY 3.0', W - 40, 62, K5(22), 'rgba(247,245,239,.78)', 'right'); const t1 = kw('tx13', '누가'); ev('boom', a + 0.15);
+  A(ap(t, a + 0.15), () => { chip('테슬라', 620, 620, 1, C.honey, C.bg, 60); chip('웨이모', 1100, 620, 1, WM, C.bg, 60); text('vs', W / 2 + 10, 615, P7(52), C.ink, 'center'); }); slam(t, t1, () => block('누가 더 안전할까?', 0, 0, 120, seg(t, t1, t1 + 0.3)), W / 2 - tw('누가 더 안전할까?', K9(120)) / 2, 420); flashAt(t, a + 0.15, 0.1);
 }
 // 14 — 0.64 vs 0.63
 function s14(t, a, b) {
@@ -155,7 +156,7 @@ function s14(t, a, b) {
 }
 // 15 — the distance behind the number: 109 squares vs 1
 function s15(t, a, b) {
-  ledger(t, a, false); const t1 = kw('tx15', '달린'), t2 = kw('tx15', '웨이모는'), t3 = kw('tx15', '백구');
+  bgFoot(t, a, 'la', .68, 'Pixabay / rodneyeastman5'); const t1 = kw('tx15', '달린'), t2 = kw('tx15', '웨이모는'), t3 = kw('tx15', '백구');
   slam(t, t1, () => text('달린 거리', 0, 0, K9(84), C.ink), 150, 300);
   A(ap(t, t1 + 0.2), () => { ctx.fillStyle = C.honey; ctx.fillRect(150, 420, 44, 44); text('테슬라', 220, 458, K9(44), C.honey); text('약 500만 km', 370, 458, K7(38), C.ink); });
   A(ap(t, t2), () => { ctx.fillStyle = WM; ctx.fillRect(150, 520, 44, 44); text('웨이모', 220, 558, K9(44), WM); text('약 5억 4,600만 km', 370, 558, K7(38), C.ink); });
@@ -176,16 +177,16 @@ function s16(t, a, b) {
 }
 // 17 — Waymo's own claim vs people
 function s17(t, a, b) {
-  ledger(t, ev('whoosh', a)); chip('웨이모 자체 발표', 150, 290, ap(t, a + 0.1), WM, C.bg, 38);
+  ev('whoosh', a); bgFoot(t, a, 'freeway', .72, 'Pixabay / Ronaldbrownjr'); chip('웨이모 자체 발표', 150, 290, ap(t, a + 0.1), WM, C.bg, 38);
   const tc = kw('tx17', '팔십사'); A(ap(t, kw('tx17', '사람보다')), () => text('사람보다 부상 사고', 150, 430, K9(60), C.ink));
   if (t > tc) { const w = countUp(t, tc, 0.7, 84, 220, 700, 260, WM, v => String(Math.round(v))); text('−', 130, 690, P7(150), WM); text('%', 220 + w + 10, 700, P7(130), WM); }
   // 100 human-driver injury crashes, 84 fade
-  for (let i = 0; i < 100; i++) { const x = 1050 + (i % 10) * 74, y = 250 + Math.floor(i / 10) * 62, off = t > tc + i * 0.006 && i >= 16; A(ap(t, a + 0.2 + i * 0.004, 0.15), () => { ctx.fillStyle = off ? '#2A2924' : i < 16 && t > tc ? WM : C.grey; ctx.beginPath(); ctx.arc(x, y, 20, 0, 7); ctx.fill(); }); }
-  A(ap(t, tc + 0.6), () => text('사람이라면 100건일 때, 웨이모는 16건', 1383, 900, K7(30), C.grey, 'center')); src(t, a, WH);
+  for (let i = 0; i < 100; i++) { const x = 1050 + (i % 10) * 74, y = 250 + Math.floor(i / 10) * 62, off = t > tc + i * 0.006 && i >= 16; A(ap(t, a + 0.2 + i * 0.004, 0.15), () => { ctx.fillStyle = off ? 'rgba(255,255,255,.13)' : i < 16 && t > tc ? WM : C.grey; ctx.beginPath(); ctx.arc(x, y, 20, 0, 7); ctx.fill(); }); }
+  A(ap(t, tc + 0.6), () => text('사람이라면 100건일 때, 웨이모는 16건', 1383, 900, K7(30), C.ink, 'center')); src(t, a, WH);
 }
 // 18 — independent check: IIHS
 function s18(t, a, b) {
-  ground(t); footWin(t, a + 0.05, WIN.R, '자료 화면 · 정면 충돌 시험 (미국 도로교통안전국)', 'NHTSA · 퍼블릭 도메인');
+  ground(t); footWin(t, a + 0.05, 'crash', WIN.R, '자료 화면 · 정면 충돌 시험 (미국 도로교통안전국)', 'NHTSA · 퍼블릭 도메인');
   const t1 = kw('tx18', '미국'), tc = kw('tx18', '팔십일'); A(ap(t, a + 0.1), () => text('회사 말 말고, 외부 조사', 150, 300, K9(50), C.grey));
   A(ap(t, t1), () => { text('미국 고속도로', 150, 410, K9(64), C.ink); text('안전보험협회 (IIHS)', 150, 490, K9(64), C.ink); });
   if (t > tc) { text('−', 140, 700, P7(120), C.honey); const w = countUp(t, tc, 0.7, 81, 215, 705, 200, C.honey, v => String(Math.round(v))); text('%', 215 + w + 10, 705, P7(100), C.honey); }
@@ -202,20 +203,20 @@ function s19(t, a, b) {
 }
 // 20 — drivers
 function s20(t, a, b) {
-  ground(t); footWin(t, a + 0.05, WIN.C, '자료 화면 · 샌프란시스코 101번 고속도로', 'editor · CC BY 3.0');
+  bgFoot(t, a, 'wheel', .12, 'Pixabay / blackmarketmusic');
 }
 // 21 — trips per hour −3.1%
 function s21(t, a, b) {
-  ledger(t, ev('whoosh', a)); title(t, a + 0.05, '기사의 시간당 운행 횟수', 'Uber & Lyft trips per hour worked, Q2 2024 → Q2 2026');
+  ev('whoosh', a); bgFoot(t, a, 'taxi', .62, 'Pixabay / blackmarketmusic'); title(t, a + 0.05, '기사의 시간당 운행 횟수', 'Uber & Lyft trips per hour worked, Q2 2024 → Q2 2026');
   const t0 = kw('tx21', '시간당'), tc = kw('tx21', '삼 점');
-  hbar(t, t0, 150, 460, 1050 * 1.63 / 1.7, 90, '#8A877C', '2024년 2분기', '1.63회', 64); hbar(t, t0 + 0.4, 150, 650, 1050 * 1.58 / 1.7, 90, C.honey, '2026년 2분기', '1.58회', 64);
+  hbar(t, t0, 150, 460, 1050 * 1.63 / 1.7, 90, '#B9B6AC', '2024년 2분기', '1.63회', 64); hbar(t, t0 + 0.4, 150, 650, 1050 * 1.58 / 1.7, 90, C.honey, '2026년 2분기', '1.58회', 64);
   if (t > tc) slam(t, ev('stamp', tc), () => text('−3.1%', 0, 0, P7(110), C.red, 'right'), 1770, 850);
-  A(ap(t, tc + 0.3), () => text('로보택시 없는 지역은 −1.2%', 1770, 905, K7(30), C.grey, 'right'));
-  A(ap(t, kw('tx21', '미국')), () => text('애틀랜타 · 오스틴 · 로스앤젤레스 · 피닉스 · 샌프란시스코', 150, 850, K7(30), C.grey)); src(t, a, GW);
+  A(ap(t, tc + 0.3), () => text('로보택시 없는 지역은 −1.2%', 1770, 905, K7(30), C.ink, 'right'));
+  A(ap(t, kw('tx21', '미국')), () => text('애틀랜타 · 오스틴 · 로스앤젤레스 · 피닉스 · 샌프란시스코', 150, 850, K7(30), '#CFCCC2')); src(t, a, GW);
 }
 // 22 — pay went both ways; cause unknown
 function s22(t, a, b) {
-  ledger(t, a, false); title(t, a + 0.05, '기사의 분기 수입, 2년 새', 'Median quarterly gross pay, excluding tips');
+  bgFoot(t, a, 'money', .8, 'Pixabay / RoyBuri'); title(t, a + 0.05, '기사의 분기 수입, 2년 새', 'Median quarterly gross pay, excluding tips');
   const y0 = 630, bar = (x, v, t0, n, col) => { if (t < t0) return; ev('pop', t0); const k = eo(seg(t, t0, t0 + 0.6)), h = Math.abs(v) * 11 * k; ctx.fillStyle = col; ctx.fillRect(x, v > 0 ? y0 - h : y0, 260, h); A(k, () => { text(`${v > 0 ? '+' : '−'}${Math.abs(v)}%`, x + 130, v > 0 ? y0 - h - 24 : y0 + h + 66, P7(68), col, 'center'); text(n, x + 130, v > 0 ? y0 + 50 : y0 - 22, K7(36), C.ink, 'center'); }); };
   A(ap(t, a + 0.2), () => { ctx.fillStyle = C.grey; ctx.fillRect(150, y0 - 2, 960, 4); }); bar(260, 16.1, kw('tx22', '샌프란시스코는'), '샌프란시스코', C.honey); bar(740, -17.7, kw('tx22', '오스틴은'), '오스틴', C.red);
   const tq = kw('tx22', '로보택시 때문'), t2 = kw('tx22', '이 자료'); A(ap(t, tq), () => { panel(1200, 380, 570, 400, C.honey); text('로보택시 때문?', 1250, 480, K9(54), C.ink); });
@@ -223,23 +224,21 @@ function s22(t, a, b) {
 }
 // 23 — Sangam, Seoul
 function s23(t, a, b) {
-  ground(t); const t1 = kw('tx23', '십이월'), t2 = kw('tx23', '서울'), t3 = kw('tx23', '운전석을');
-  A(ap(t, a + 0.05), () => text('한국도 시작', 150, 320, K9(56), C.grey)); slam(t, t1, () => num('12.15', 0, 0, 190, C.honey), 150, 520); A(ap(t, t2), () => text('서울 상암 DMC', 150, 620, K9(64), C.ink));
+  bgFoot(t, a, 'seoul', .28, '서울 야경 · Pixabay / MagicTV', .72); const t1 = kw('tx23', '십이월'), t2 = kw('tx23', '서울'), t3 = kw('tx23', '운전석을');
+  A(ap(t, a + 0.05), () => text('한국도 시작', 150, 320, K9(56), C.ink)); slam(t, t1, () => num('12.15', 0, 0, 190, C.honey), 150, 520); A(ap(t, t2), () => text('서울 상암 DMC', 150, 620, K9(64), C.ink));
   A(ap(t, t3 + 0.3), () => text('국내 최초 레벨 4 무인 자율주행택시', 150, 700, K7(34), C.honey));
-  // night street with a white SUV, driver seat empty
-  for (let i = 0; i < 9; i++) { const h = 180 + (i * 97) % 220, x = 900 + i * 106; ctx.fillStyle = '#1D1C18'; ctx.fillRect(x, 780 - h, 92, h); for (let r = 0; r < Math.floor(h / 44) - 1; r++) for (let c = 0; c < 3; c++) { ctx.fillStyle = (i * 7 + r * 3 + c * 5) % 4 ? '#2B2A24' : 'rgba(255,194,26,.5)'; ctx.fillRect(x + 14 + c * 24, 800 - h + r * 44, 14, 20); } }
-  road(780, 860, 1880); const k = eo(seg(t, t2, t2 + 1.2)); if (k > 0) { ctx.save(); ctx.translate(lerp(2150, 1380, k), 0); ctx.scale(-1, 1); car(0, 782, 1.9, T, { sensor: 1 }); ctx.restore(); }
-  if (t > t3) { ev('pop', t3); ring(t, t3, 1308, 596, 40, 130); A(ap(t, t3), () => { ctx.strokeStyle = C.red; ctx.lineWidth = 6; ctx.beginPath(); ctx.arc(1308, 596, 52, 0, 7); ctx.stroke(); chip('운전석 비어 있음', 1000, 520, 1, C.red, C.ink, 34); }); } src(t, a, SEO);
+  if (t > t3) { ev('pop', t3); const q = ap(t, t3, 0.25); A(q, () => { ctx.save(); ctx.translate(80 * (1 - q), 0); ctx.fillStyle = 'rgba(14,14,12,.88)'; rr(1010, 330, 780, 480, 16); ctx.fill(); road(740, 1050, 1750); ctx.save(); ctx.translate(1400, 0); ctx.scale(-1, 1); car(0, 742, 2, T, { sensor: 1 }); ctx.restore();
+    ctx.strokeStyle = C.red; ctx.lineWidth = 6; ctx.beginPath(); ctx.arc(1324, 546, 54, 0, 7); ctx.stroke(); chip('운전석 비어 있음', 1060, 430, 1, C.red, C.ink, 38); ctx.restore(); }); } src(t, a, SEO);
 }
 // 24 — tester in the passenger seat; 2028 plan
 function s24(t, a, b) {
-  ledger(t, ev('whoosh', a)); const t1 = kw('tx24', '조수석'), t2 = kw('tx24', '서울시는'), t3 = kw('tx24', '강남과');
+  ev('whoosh', a); bgFoot(t, a, 'gangnam', .7, '서울 강남 · Pixabay / ginlimone'); const t1 = kw('tx24', '조수석'), t2 = kw('tx24', '서울시는'), t3 = kw('tx24', '강남과');
   // top view of the front seats
   A(ap(t, a + 0.1), () => { ctx.fillStyle = '#2A2924'; rr(150, 270, 640, 520, 70); ctx.fill(); ctx.fillStyle = '#16150F'; rr(190, 330, 560, 400, 40); ctx.fill();
     [[230, '운전석'], [500, '조수석']].forEach(([x, n], i) => { ctx.fillStyle = '#3A3832'; rr(x, 420, 210, 230, 30); ctx.fill(); text(n, x + 105, 710, K7(32), i ? C.ink : C.grey, 'center'); }); text('비어 있음', 335, 545, K9(42), C.red, 'center'); });
   if (t > t1) { ev('pop', t1); person(605, 610, 1.5, C.honey, ap(t, t1)); A(ap(t, t1 + 0.1), () => text('시험운전자', 605, 405, K9(36), C.honey, 'center')); }
   const st = [[950, '2026.12', '상암', a + 0.3], [1290, '2027', '상암 확대', a + 0.5], [1640, '2028', '강남 · 도심', t3]];
-  A(ap(t, a + 0.3), () => { ctx.fillStyle = '#3A3832'; ctx.fillRect(950, 540, 690, 6); text('서울시 계획', 950, 380, K9(48), C.ink); });
+  A(ap(t, a + 0.3), () => { ctx.fillStyle = '#8D8B83'; ctx.fillRect(950, 540, 690, 6); text('서울시 계획', 950, 380, K9(48), C.ink); });
   st.forEach(([x, y, n, t0], i) => { const k = ap(t, i === 2 ? t2 : t0); if (k <= 0) return; const on = i < 2 || t > t3; A(k, () => { ctx.fillStyle = i === 2 ? C.honey : C.grey; ctx.beginPath(); ctx.arc(x, 543, i === 2 ? 24 : 16, 0, 7); ctx.fill(); text(y, x, 490, P7(i === 2 ? 60 : 40), i === 2 ? C.honey : C.ink, 'center'); if (on) text(n, x, 620, K9(i === 2 ? 48 : 34), i === 2 ? C.honey : C.ink, 'center'); }); }); if (t > t3) ev('pop', t3); src(t, a, SEO);
 }
 // 25 — three questions to keep
@@ -270,7 +269,7 @@ function render(t) {
 }
 window.render = render;
 async function init() {
-  TL = await (await fetch('timeline.json')).json(); CAPS = await (await fetch('caps.json')).json(); DUR = TL.dur; window.DUR = DUR;
+  TL = await (await fetch('timeline.json')).json(); CAPS = await (await fetch('caps.json')).json(); FT = await (await fetch('footage.json')).json(); DUR = TL.dur; window.DUR = DUR;
   SC = SHOTS.map(([id, f], i) => ({ id, f, a: i === 0 ? 0 : Lt(id).t0 - (id === 'tx13' ? 0.4 : 0.15) })); SC.forEach((s, i) => s.b = i + 1 < SC.length ? SC[i + 1].a : DUR + 1);
   await Promise.all(['900 40px KB', '700 40px KM', '500 40px KR', '700 40px PN', '500 40px PM'].map(f => document.fonts.load(f, '가나다abc123'))); await document.fonts.ready;
   await Promise.all([LOGO, ...Object.values(IMG)].map(im => im.decode().catch(e => console.warn('img', im.src))));
